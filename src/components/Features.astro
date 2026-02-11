@@ -1,0 +1,71 @@
+---
+import { Cpu, ShieldCheck, Globe } from 'lucide-astro';
+
+const features = [
+  {
+    title: "Innovación",
+    description: "Tecnología de vanguardia diseñada para el mañana.",
+    icon: Cpu
+  },
+  {
+    title: "Seguridad",
+    description: "Protección de grado militar en cada interacción.",
+    icon: ShieldCheck
+  },
+  {
+    title: "Sostenibilidad",
+    description: "Compromiso total con el futuro de nuestro planeta.",
+    icon: Globe
+  }
+];
+---
+
+<section class="bg-black text-white py-32 px-6 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div 
+      id="features-container"
+      class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-24"
+    >
+      {features.map((feature) => (
+        <div 
+          data-feature-item
+          class="flex flex-col items-center text-center opacity-0"
+        >
+          <div class="relative mb-8">
+            <!-- Resplandor violeta tenue -->
+            <div class="absolute inset-0 bg-violet-600/20 blur-2xl rounded-full"></div>
+            <feature.icon class="w-12 h-12 text-violet-400 relative z-10" />
+          </div>
+          <h3 class="text-2xl font-bold mb-4 tracking-tight">{feature.title}</h3>
+          <p class="text-gray-400 font-light leading-relaxed max-w-xs">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, inView, stagger } from "motion";
+
+  const container = document.querySelector("#features-container");
+  const items = document.querySelectorAll("[data-feature-item]");
+
+  if (container && items.length > 0) {
+    inView(container, () => {
+      animate(
+        items,
+        { 
+          opacity: [0, 1],
+          scale: [0.95, 1]
+        },
+        { 
+          delay: stagger(0.3),
+          duration: 1,
+          easing: "ease-out"
+        }
+      );
+    });
+  }
+</script>

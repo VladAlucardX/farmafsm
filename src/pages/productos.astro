@@ -1,0 +1,380 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const categorias = [
+  { id: 'todos', nombre: 'Todos', icono: 'plus-circle' },
+  { id: 'oncologia', nombre: 'Oncología y Hematología', icono: 'activity' },
+  { id: 'inmunologia', nombre: 'Inmunología', icono: 'shield-plus' },
+  { id: 'antiaging', nombre: 'Anti-Aging', icono: 'dna' },
+  { id: 'metabolismo', nombre: 'Metabolismo', icono: 'zap' },
+  { id: 'otros', nombre: 'Otros', icono: 'plus-circle' }
+];
+
+const imgEstable = 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800';
+
+const productos = [
+  // Oncología y Hematología
+  { id: '1', nombre: 'Complejo Onco-Support', descripcion: 'Soporte nutricional avanzado para pacientes en tratamiento.', precio: '$85.00', categoria: 'oncologia', categoriaNombre: 'Oncología y Hematología', especificaciones: { concentracion: 'Grado Médico', cantidad: '500ml' }, imagen: imgEstable },
+  { id: '2', nombre: 'Extracto de Graviola Premium', descripcion: 'Concentrado natural con propiedades antioxidantes citotóxicas.', precio: '$42.00', categoria: 'oncologia', categoriaNombre: 'Oncología y Hematología', especificaciones: { concentracion: '10:1 Pureza', cantidad: '60 Cápsulas' }, imagen: imgEstable },
+  { id: '3', nombre: 'Apoyo Hematológico B12+', descripcion: 'Optimización de la producción de glóbulos rojos y hemoglobina.', precio: '$35.00', categoria: 'oncologia', categoriaNombre: 'Oncología y Hematología', especificaciones: { concentracion: '5000mcg', cantidad: '30ml' }, imagen: imgEstable },
+  
+  // Inmunología
+  { id: '4', nombre: 'Defensa Inmune Pro', descripcion: 'Modulador sistémico de la respuesta inmunitaria natural.', precio: '$48.00', categoria: 'inmunologia', categoriaNombre: 'Inmunología', especificaciones: { concentracion: 'Bio-Activo', cantidad: '90 Cápsulas' }, imagen: imgEstable },
+  { id: '5', nombre: 'Equinácea Orgánica', descripcion: 'Extracto puro para el fortalecimiento estacional.', precio: '$28.00', categoria: 'inmunologia', categoriaNombre: 'Inmunología', especificaciones: { concentracion: 'Orgánico Cert.', cantidad: '50ml' }, imagen: imgEstable },
+  { id: '6', nombre: 'Jarabe de Saúco Concentrado', descripcion: 'Potente antiviral natural rico en antocianinas.', precio: '$32.00', categoria: 'inmunologia', categoriaNombre: 'Inmunología', especificaciones: { concentracion: 'Alta Densidad', cantidad: '250ml' }, imagen: imgEstable },
+  
+  // Anti-Aging
+  { id: '7', nombre: 'Resveratrol Puro 500mg', descripcion: 'Activador de sirtuinas para la longevidad celular.', precio: '$55.00', categoria: 'antiaging', categoriaNombre: 'Anti-Aging', especificaciones: { concentracion: '98% Trans-Resv.', cantidad: '60 Cápsulas' }, imagen: imgEstable },
+  { id: '8', nombre: 'Colágeno Marino Bioactivo', descripcion: 'Péptidos de bajo peso molecular para piel y articulaciones.', precio: '$45.00', categoria: 'antiaging', categoriaNombre: 'Anti-Aging', especificaciones: { concentracion: 'Tipo I y III', cantidad: '300g' }, imagen: imgEstable },
+  { id: '9', nombre: 'Serum Regenerador Celular', descripcion: 'Tratamiento tópico con factores de crecimiento botánicos.', precio: '$65.00', categoria: 'antiaging', categoriaNombre: 'Anti-Aging', especificaciones: { concentracion: 'Liposomado', cantidad: '30ml' }, imagen: imgEstable },
+  
+  // Metabolismo
+  { id: '10', nombre: 'Control Glucémico Natural', descripcion: 'Apoyo metabólico para niveles saludables de azúcar.', precio: '$38.00', categoria: 'metabolismo', categoriaNombre: 'Metabolismo', especificaciones: { concentracion: 'Berberina HCL', cantidad: '60 Cápsulas' }, imagen: imgEstable },
+  { id: '11', nombre: 'Acelerador Metabólico Verde', descripcion: 'Termogénico natural basado en té verde y L-carnitina.', precio: '$29.00', categoria: 'metabolismo', categoriaNombre: 'Metabolismo', especificaciones: { concentracion: 'EGCG 45%', cantidad: '120ml' }, imagen: imgEstable },
+  { id: '12', nombre: 'Magnesio Quelado', descripcion: 'Alta biodisponibilidad para funciones metabólicas y musculares.', precio: '$24.00', categoria: 'metabolismo', categoriaNombre: 'Metabolismo', especificaciones: { concentracion: 'Bisglicinato', cantidad: '120 Cápsulas' }, imagen: imgEstable },
+  
+  // Otros
+  { id: '13', nombre: 'Relajante Herbal Noche', descripcion: 'Mezcla botánica para un descanso profundo y reparador.', precio: '$22.00', categoria: 'otros', categoriaNombre: 'Otros', especificaciones: { concentracion: 'Sin Melatonina', cantidad: '30 Dosis' }, imagen: imgEstable },
+  { id: '14', nombre: 'Omega 3 de Algas', descripcion: 'DHA y EPA de origen vegetal, libre de metales pesados.', precio: '$39.00', categoria: 'otros', categoriaNombre: 'Otros', especificaciones: { concentracion: 'Vegano', cantidad: '60 Softgels' }, imagen: imgEstable }
+];
+---
+
+<Layout title="Productos Bio-Tech | CORPLEISA">
+	<Navbar />
+	<main class="bg-[#f2f2f2] min-h-screen relative">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+			<!-- Header Dinámico -->
+			<header class="mb-12" id="catalog-header">
+				<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+					<div>
+						<h1 class="text-3xl md:text-4xl font-bold text-zinc-900 mb-2">Catálogo Especializado</h1>
+						<p class="text-zinc-500 text-base md:text-lg max-w-xl">Explora nuestras líneas de productos farmacéuticos de alta precisión y grado biotecnológico.</p>
+					</div>
+					<div class="text-right hidden md:block">
+						<span class="text-xs font-bold text-[#2d5a27] uppercase tracking-widest">Laboratorio Boutique</span>
+						<div class="h-1 w-20 bg-[#2d5a27] ml-auto mt-1"></div>
+					</div>
+				</div>
+			</header>
+
+      <!-- Contenedor Sticky para Filtros y Buscador -->
+      <div class="sticky top-[72px] z-40 bg-[#f2f2f2]/80 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 mb-4 border-b border-zinc-200/50" id="sticky-filters">
+        <div class="max-w-7xl mx-auto space-y-6">
+          <!-- Buscador Inteligente -->
+          <div class="relative max-w-2xl">
+            <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none text-zinc-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="Buscar productos..." 
+              class="w-full bg-white border border-zinc-200 py-3 pl-14 pr-6 rounded-full text-zinc-900 focus:outline-none focus:ring-2 focus:ring-[#2d5a27]/20 focus:border-[#2d5a27] transition-all shadow-sm placeholder:text-zinc-400"
+            />
+          </div>
+
+          <!-- Barra de Categorías Bio-Tech -->
+          <div class="flex overflow-x-auto no-scrollbar gap-2 scroll-smooth">
+            {categorias.map((cat) => (
+              <button 
+                data-category-btn={cat.id}
+                class={`flex items-center gap-3 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 category-btn whitespace-nowrap border border-transparent ${cat.id === 'todos' ? 'active bg-[#2d5a27] text-white shadow-md' : 'bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50'}`}
+              >
+                {cat.icono === 'activity' && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>}
+                {cat.icono === 'shield-plus' && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M8 11h8"/><path d="M12 7v8"/></svg>}
+                {cat.icono === 'dna' && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8 8 8"/><path d="m8 16 8-8"/><path d="m13 3 3 3"/><path d="m10 18 3 3"/><path d="m18 13 3 3"/><path d="m3 10 3 3"/><path d="m3 6 3-3"/><path d="m18 21 3-3"/></svg>}
+                {cat.icono === 'zap' && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.71 12 2.29l1 9.71H20l-8 12.42-1-9.71H4z"/></svg>}
+                {cat.icono === 'plus-circle' && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>}
+                {cat.nombre}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador de Página -->
+      <div class="max-w-7xl mx-auto mb-8">
+        <p id="page-indicator" class="text-sm text-zinc-500 font-medium"></p>
+      </div>
+
+			<!-- Grid de Productos Bio-Tech -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 min-h-[400px] pb-12 mt-8" id="product-grid">
+				{productos.map((producto) => (
+					<div class="product-card opacity-0 translate-y-4" data-category={producto.categoria} data-name={producto.nombre.toLowerCase()}>
+            <a href={`/producto/${producto.id}`} class="group block h-full">
+              <div class="bg-white rounded-3xl border border-zinc-200 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-[#2d5a27]/20 flex flex-col h-full">
+                <!-- Área de Imagen -->
+                <div class="relative bg-[#f8f8f8] aspect-square p-6 md:p-8 flex items-center justify-center overflow-hidden">
+                  <div class="absolute top-4 left-4 z-20">
+                    <span class="bg-[#2d5a27]/10 text-[#2d5a27] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+                      {producto.categoriaNombre}
+                    </span>
+                  </div>
+                  <img 
+                    src={producto.imagen} 
+                    alt={producto.nombre}
+                    class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 mt-6 relative z-10"
+                    transition:name={`img-${producto.id}`}
+                  />
+                </div>
+
+                <!-- Contenido -->
+                <div class="p-6 flex flex-col flex-grow">
+                  <h3 class="text-lg font-bold text-zinc-900 mb-2 leading-tight group-hover:text-[#2d5a27] transition-colors">{producto.nombre}</h3>
+                  <p class="text-zinc-500 text-xs mb-4 line-clamp-2">{producto.descripcion}</p>
+                  
+                  <!-- Especificaciones Rápidas -->
+                  <div class="mt-auto pt-4 border-t border-zinc-100 flex justify-between items-center">
+                    <div class="flex flex-col">
+                      <span class="text-[9px] uppercase text-zinc-400 font-bold tracking-tighter">Concentración</span>
+                      <span class="text-xs font-semibold text-zinc-700">{producto.especificaciones.concentracion}</span>
+                    </div>
+                    <div class="flex flex-col text-right">
+                      <span class="text-[9px] uppercase text-zinc-400 font-bold tracking-tighter">Cantidad</span>
+                      <span class="text-xs font-semibold text-zinc-700">{producto.especificaciones.cantidad}</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 flex items-center justify-between">
+                    <span class="text-xl font-bold text-zinc-900">{producto.precio}</span>
+                    <div class="bg-[#2d5a27] text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+				))}
+			</div>
+
+      <!-- Mensaje de No Resultados -->
+      <div id="no-results" class="hidden py-20 text-center">
+        <div class="bg-white rounded-3xl p-8 md:p-12 border border-zinc-200 max-w-md mx-auto shadow-sm">
+          <div class="w-16 h-16 bg-zinc-50 rounded-full flex items-center justify-center mx-auto mb-6 text-zinc-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-zinc-900 mb-2">Sin resultados</h3>
+          <p class="text-zinc-500">No se encontraron productos que coincidan con tu búsqueda.</p>
+          <button id="clear-search" class="mt-6 text-[#2d5a27] font-bold text-sm hover:underline">Limpiar búsqueda</button>
+        </div>
+      </div>
+
+      <!-- Paginación -->
+      <div id="pagination-container" class="flex justify-center items-center gap-2 py-12 border-t border-zinc-200">
+        <!-- Se genera dinámicamente -->
+      </div>
+		</div>
+
+    <!-- Botón Volver Arriba -->
+    <button 
+      id="back-to-top" 
+      class="fixed bottom-8 right-8 w-12 h-12 rounded-full border border-[#2d5a27] bg-white/80 backdrop-blur-sm text-[#2d5a27] flex items-center justify-center opacity-0 translate-y-10 transition-all duration-500 hover:bg-[#2d5a27] hover:text-white z-50"
+      aria-label="Volver arriba"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+	</main>
+	<Footer />
+</Layout>
+
+<script>
+  function initCatalog() {
+    const buttons = document.querySelectorAll('[data-category-btn]');
+    const cards = document.querySelectorAll('.product-card');
+    const searchInput = document.getElementById('search-input') as HTMLInputElement;
+    const noResults = document.getElementById('no-results');
+    const clearSearch = document.getElementById('clear-search');
+    const paginationContainer = document.getElementById('pagination-container');
+    const backToTop = document.getElementById('back-to-top');
+    const pageIndicator = document.getElementById('page-indicator');
+
+    const ITEMS_PER_PAGE = 12;
+    let currentCategory = 'todos';
+    let currentSearch = '';
+    let currentPage = 1;
+    let filteredCards: HTMLElement[] = [];
+
+    function updateGallery(shouldScroll = false) {
+      // 1. Filtrar
+      filteredCards = Array.from(cards).filter(card => {
+        const cardCategory = card.getAttribute('data-category');
+        const cardName = card.getAttribute('data-name') || '';
+        const matchesCategory = currentCategory === 'todos' || cardCategory === currentCategory;
+        const matchesSearch = cardName.includes(currentSearch.toLowerCase());
+        return matchesCategory && matchesSearch;
+      }) as HTMLElement[];
+
+      // 2. Paginación
+      const totalPages = Math.ceil(filteredCards.length / ITEMS_PER_PAGE);
+      if (currentPage > totalPages) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      const endIndex = startIndex + ITEMS_PER_PAGE;
+
+      // 3. Mostrar/Ocultar
+      cards.forEach(card => (card as HTMLElement).style.display = 'none');
+      
+      filteredCards.forEach((card, index) => {
+        if (index >= startIndex && index < endIndex) {
+          card.style.display = 'block';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+          }, (index - startIndex) * 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px) scale(0.95)';
+        }
+      });
+
+      // 4. UI de Paginación e Indicador
+      renderPagination(totalPages);
+      updateIndicator(totalPages);
+
+      // 5. No Resultados
+      if (noResults) {
+        if (filteredCards.length === 0) {
+          noResults.classList.remove('hidden');
+          noResults.classList.add('block');
+        } else {
+          noResults.classList.add('hidden');
+          noResults.classList.remove('block');
+        }
+      }
+
+      // 6. Scroll Top Forzado
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    function updateIndicator(totalPages: number) {
+      if (!pageIndicator) return;
+      const catName = Array.from(buttons).find(b => b.getAttribute('data-category-btn') === currentCategory)?.textContent?.trim() || 'Todos';
+      if (filteredCards.length === 0) {
+        pageIndicator.textContent = '';
+      } else {
+        pageIndicator.textContent = `${catName} — Página ${currentPage} de ${totalPages || 1}`;
+      }
+    }
+
+    function renderPagination(totalPages: number) {
+      if (!paginationContainer) return;
+      
+      if (totalPages <= 1) {
+        paginationContainer.classList.add('hidden');
+        return;
+      }
+
+      paginationContainer.classList.remove('hidden');
+      paginationContainer.innerHTML = '';
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i.toString();
+        btn.className = `w-10 h-10 rounded-lg font-bold transition-all ${
+          i === currentPage 
+          ? 'bg-[#2d5a27] text-white shadow-md' 
+          : 'bg-white text-zinc-600 border border-zinc-200 hover:border-[#2d5a27]'
+        }`;
+        btn.addEventListener('click', () => {
+          currentPage = i;
+          updateGallery(true);
+        });
+        paginationContainer.appendChild(btn);
+      }
+
+      if (currentPage < totalPages) {
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = 'Siguiente';
+        nextBtn.className = 'px-4 h-10 rounded-lg font-bold bg-white text-zinc-600 border border-zinc-200 hover:border-[#2d5a27] transition-all';
+        nextBtn.addEventListener('click', () => {
+          currentPage++;
+          updateGallery(true);
+        });
+        paginationContainer.appendChild(nextBtn);
+      }
+    }
+
+    // Event Listeners
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.getAttribute('data-category-btn') || 'todos';
+        currentPage = 1;
+        buttons.forEach(b => {
+          b.classList.remove('active', 'bg-[#2d5a27]', 'text-white', 'shadow-md');
+          b.classList.add('bg-white', 'text-zinc-600', 'border-zinc-200', 'hover:bg-zinc-50');
+        });
+        btn.classList.add('active', 'bg-[#2d5a27]', 'text-white', 'shadow-md');
+        btn.classList.remove('bg-white', 'text-zinc-600', 'border-zinc-200', 'hover:bg-zinc-50');
+        updateGallery();
+        
+        const url = new URL(window.location.href);
+        url.searchParams.set('categoria', currentCategory);
+        window.history.pushState({}, '', url);
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        currentSearch = (e.target as HTMLInputElement).value;
+        currentPage = 1;
+        updateGallery();
+      });
+    }
+
+    if (clearSearch && searchInput) {
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        currentSearch = '';
+        currentPage = 1;
+        updateGallery();
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (backToTop) {
+        if (window.scrollY > 500) {
+          backToTop.classList.remove('opacity-0', 'translate-y-10');
+          backToTop.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTop.classList.add('opacity-0', 'translate-y-10');
+          backToTop.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }
+    });
+
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const catParam = urlParams.get('categoria') || 'todos';
+    currentCategory = catParam;
+    const targetBtn = document.querySelector(`[data-category-btn="${catParam}"]`);
+    if (targetBtn) (targetBtn as HTMLButtonElement).click();
+    else updateGallery();
+  }
+
+  document.addEventListener('astro:page-load', initCatalog);
+</script>
+
+<style>
+  .product-card {
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

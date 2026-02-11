@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import BentoGrid from '../components/BentoGrid.astro';
+import Footer from '../components/Footer.astro';
+
+const especialidades = [
+  { nombre: 'Oncología', icono: 'activity', href: '/productos?categoria=oncologia' },
+  { nombre: 'Inmunología', icono: 'shield-plus', href: '/productos?categoria=inmunologia' },
+  { nombre: 'Anti-Aging', icono: 'dna', href: '/productos?categoria=antiaging' },
+  { nombre: 'Metabolismo', icono: 'zap', href: '/productos?categoria=metabolismo' }
+];
+---
+
+<Layout title="CORPLEISA | Naturaleza y Bienestar">
+	<Navbar />
+	<main>
+		<Hero />
+		
+		<!-- Sección de Nuestras Especialidades -->
+		<section class="py-20 bg-white">
+			<div class="max-w-7xl mx-auto px-6">
+				<div class="text-center mb-16">
+					<h2 class="text-3xl font-bold text-zinc-900 mb-4">Nuestras Especialidades</h2>
+					<p class="text-zinc-500 max-w-2xl mx-auto">Líneas farmacéuticas de alta precisión diseñadas para el cuidado integral de la salud.</p>
+				</div>
+				
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+					{especialidades.map((esp) => (
+						<a href={esp.href} class="group flex flex-col items-center p-8 rounded-3xl border border-zinc-100 hover:border-[#2d5a27]/20 hover:shadow-xl transition-all duration-500">
+							<div class="w-16 h-16 bg-[#f2f2f2] rounded-2xl flex items-center justify-center text-[#2d5a27] mb-6 group-hover:bg-[#2d5a27] group-hover:text-white transition-colors duration-500">
+								{esp.icono === 'activity' && <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>}
+								{esp.icono === 'shield-plus' && <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M8 11h8"/><path d="M12 7v8"/></svg>}
+								{esp.icono === 'dna' && <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8 8 8"/><path d="m8 16 8-8"/><path d="m13 3 3 3"/><path d="m10 18 3 3"/><path d="m18 13 3 3"/><path d="m3 10 3 3"/><path d="m3 6 3-3"/><path d="m18 21 3-3"/></svg>}
+								{esp.icono === 'zap' && <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.71 12 2.29l1 9.71H20l-8 12.42-1-9.71H4z"/></svg>}
+							</div>
+							<span class="font-bold text-zinc-900 group-hover:text-[#2d5a27] transition-colors">{esp.nombre}</span>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Sección de Confianza -->
+		<section class="py-12 bg-[#2d5a27]">
+			<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+				<div class="text-white">
+					<h3 class="text-2xl font-bold mb-2">Asesoría Farmacéutica Especializada</h3>
+					<p class="text-green-100/80">Productos de alta pureza certificados por estándares internacionales.</p>
+				</div>
+				<a 
+					href="https://wa.me/1234567890?text=Hola, necesito asesoría farmacéutica especializada."
+					target="_blank"
+					class="bg-white text-[#2d5a27] px-8 py-4 rounded-full font-bold hover:bg-green-50 transition-colors shadow-lg"
+				>
+					Hablar con un especialista
+				</a>
+			</div>
+		</section>
+
+		<BentoGrid />
+	</main>
+	<Footer />
+</Layout>
